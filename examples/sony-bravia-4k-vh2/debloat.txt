@@ -206,6 +206,32 @@
 #    volume all work with the real remote.
 #  - The launcher's Inputs menu lists HDMI 1-4, AV and Live TV; HDMI 3 opens through com.sony.dtv.tvx.
 
+# Ninth unit, EU M variant on the S136 firmware: XR-83A90J, product BRAVIA_VH2_M_EU (ro.product.model
+# "BRAVIA 4K VH2"), Android 12/API 31, build BRAVIA_VH2_M_EU-user 12 STT2.230505.001.S136 682241, ro.adb.secure=1,
+# on the built-in Ethernet port (eth0) with no Wi-Fi network saved.
+# Status: applied on 28 November 2026 with this repo's launcher; one restart and a day so far, not lived with
+# for days. After the restart the new launcher came up as Home and Live TV played through com.sony.dtv.tvx
+# (owner's report). HDMI and casting were not tried. ADB debugging was then switched off and
+# `tools/adb-closed.py <tv ip>` reported port 5555 closed.
+#
+#  - Factory-disabled here: b2b.vendorprotocol, b2b.softap, youview.poa and the my5/itv/ard/all4/iplayer/sounds
+#    launchers. Shipped enabled, unlike the first EU unit: promos, sonyselect, seeds.iot and seeds.iot.remotestart;
+#    the Apple TV app is installed and enabled. Not installed: the India preloads (Amazon Music, Gaana, iTuner).
+#  - Disabled from the list: every active line, youtube.tvmusic, osat.music and google.android.videos included,
+#    except seeds.iot.remotestart. That one was kept for Home Assistant, which wakes the set over the network
+#    (Sony Bravia integration, Google Cast): on the XR-77A80L the set drops off the network early in standby
+#    without it (../sony-xr-77a80l/debloat.txt). None of the commented lines were applied.
+#  - qterics.da.product disabled without TVINPUT_ALLOW, as on the eighth unit.
+#  - setupwraith: with no Wi-Fi network saved, disable.sh could not read an owner and skipped it. The TV is on
+#    Ethernet, so it was disabled in a second run with FORCE_SETUPWRAITH=1 while launcherx was still Home;
+#    Ethernet stayed up. launcher/build-and-install.sh then disabled launcherx and Home resolved to the new
+#    launcher (`dumpsys activity activities` showed it focused after the Home key).
+#  - No key service enabled: the owner reports that Home, Input, the gear button and the mic button work with
+#    the real remote.
+#  - Kept: Assistant, Chromecast built-in, AirPlay, DLNA, Sony's Media Player, firmware updates, and Sony IP
+#    control (com.sony.dtv.webapi.core, com.sony.dtv.b2b.ipcontrolsettings) and
+#    com.google.android.tv.remote.service for Home Assistant.
+
 # ACR viewing tracker
 tv.samba.ssm                                   # Samba TV fingerprints what's on screen
 tv.samba.ssm.ui
