@@ -211,7 +211,8 @@
 # on the built-in Ethernet port (eth0) with no Wi-Fi network saved.
 # Status: applied on 28 November 2026 with this repo's launcher; one restart and a day so far, not lived with
 # for days. After the restart the new launcher came up as Home and Live TV played through com.sony.dtv.tvx
-# (owner's report). HDMI and casting were not tried. ADB debugging was then switched off and
+# (owner's report). The owner also played a PS5 over HDMI and cast a video from the YouTube app on a phone to
+# the TV, both working with setupwraith disabled. ADB debugging was then switched off and
 # `tools/adb-closed.py <tv ip>` reported port 5555 closed.
 #
 #  - Factory-disabled here: b2b.vendorprotocol, b2b.softap, youview.poa and the my5/itv/ard/all4/iplayer/sounds
